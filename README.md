@@ -1,5 +1,9 @@
 # dsh-plugin-web-quality-skills
 
+[![npm](https://img.shields.io/npm/v/dsh-plugin-web-quality-skills)](https://www.npmjs.com/package/dsh-plugin-web-quality-skills)
+[![test](https://github.com/korosu/dsh-plugin-web-quality-skills/actions/workflows/test.yml/badge.svg)](https://github.com/korosu/dsh-plugin-web-quality-skills/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`) plugin that gives the agent
 Addy Osmani's [Web Quality Skills](https://github.com/addyosmani/web-quality-skills): evidence-led playbooks for
 auditing and optimizing an existing site (performance, Core Web Vitals, accessibility, SEO, security and best
@@ -35,7 +39,7 @@ Restart `dsh` afterwards. Replace `web` with the name of your profile. Check tha
 dsh plugin --profile web list
 ```
 
-### Install from a tarball
+### Install from a local checkout
 
 ```sh
 npm pack     # in a checkout of this repo
@@ -76,8 +80,8 @@ skill text ends with the script's absolute path so the agent can run it with its
 
 ## Updating
 
-The upstream project is not published to npm, so the plugin ships a pinned copy of its skills in
-`vendor/web-quality-skills/`. The exact upstream commit is recorded in `vendor/web-quality-skills/UPSTREAM.json`
+The upstream repository (addyosmani/web-quality-skills) has no npm package, so this plugin ships a pinned copy of
+its skills in `vendor/web-quality-skills/`. The exact upstream commit is recorded in `vendor/web-quality-skills/UPSTREAM.json`
 and shown by `web_quality_list`.
 
 To get newer skills, update this plugin to a newer version (remove and add it again if your `dsh` has no update
