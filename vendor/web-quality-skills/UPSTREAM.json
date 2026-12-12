@@ -1,0 +1,15 @@
+{
+  "repo": "https://github.com/addyosmani/web-quality-skills",
+  "ref": "HEAD",
+  "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+  "commitDate": "2026-08-24T14:07:33-07:00",
+  "version": "2.0.0",
+  "skills": [
+    "accessibility",
+    "best-practices",
+    "core-web-vitals",
+    "performance",
+    "seo",
+    "web-quality-audit"
+  ]
+}

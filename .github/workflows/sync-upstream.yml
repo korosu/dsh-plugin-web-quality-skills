@@ -1,0 +1,42 @@
+name: sync-upstream
+# Dependabot cannot track a vendored copy, so this does the same job: weekly, pull upstream
+# web-quality-skills into vendor/, run the tests and open a PR if anything changed.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync.mjs
+      - name: Open a PR if upstream changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain vendor)" ]; then echo "vendor/ is up to date"; exit 0; fi
+          npm install --legacy-peer-deps
+          npm test
+          short=$(node -p "require('./vendor/web-quality-skills/UPSTREAM.json').commit.slice(0,7)")
+          version=$(node -p "require('./vendor/web-quality-skills/UPSTREAM.json').version")
+          branch="sync-upstream/$short"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "$branch already exists, skipping"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add vendor
+          git commit -m "Sync web-quality-skills $version @ $short"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Sync web-quality-skills $version @ $short" \
+            --body "Automated sync of vendor/web-quality-skills from upstream. Tests passed. Bump the version in package.json and release after merging."

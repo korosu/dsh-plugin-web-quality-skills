@@ -1,0 +1,12 @@
+# Bundle patch for dsh-plugin-web-quality-skills.
+# `dsh plugin --profile <p> add <this package>` appends the package to
+# dsh.profile.bundles and this row is composed on top. No manual editing needed.
+#
+# To disable WITHOUT uninstalling, add to your profile's cordis.patch.yml:
+#   - id: web-quality-skills
+#     disabled: true
+# To remove completely:
+#   dsh plugin --profile web remove dsh-plugin-web-quality-skills
+- insert:
+    - id: web-quality-skills
+      name: dsh-plugin-web-quality-skills

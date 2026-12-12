@@ -1,0 +1,19 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'   # weekly: catches dsh-tools API changes
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --legacy-peer-deps
+      # Real defineTool, so tool registration is exercised too (not saved to package.json).
+      - run: npm install --no-save @deepseek-ai/dsh-tools@0.3.0-rc.1
+      - run: npm test
