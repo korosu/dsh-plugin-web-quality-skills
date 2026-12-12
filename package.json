@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-web-quality-skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "DeepSeek Harness plugin that bundles Addy Osmani's Web Quality Skills (Lighthouse, Core Web Vitals, WCAG, SEO, best practices) and serves them to the agent as two tools.",
   "author": "korosu",
   "license": "MIT",
